@@ -10,6 +10,19 @@ All commands are run from the root of the repo (the folder with [`README.md`](RE
 - [`rust/`](rust/) is the plugin's background program, written in Rust with the [`openaction`](https://crates.io/crates/openaction) library, which handles talking to OpenDeck. It is compiled into one file per platform, which goes into the plugin's `bin/` folder. Users need nothing else installed.
 - [`scripts/`](scripts/) are small Node.js helpers for building and releasing. Node is only needed on your computer for these, never by users.
 
+## How it works with OpenDeck
+
+OpenDeck has no official way for a plugin to switch profiles or to ask which ones exist. These notes come from reading the source of OpenDeck 2.14.3, so check them again when OpenDeck changes. The code that depends on them is in [`rust/src/opendeck.rs`](rust/src/opendeck.rs).
+
+- **Switching:** OpenDeck ignores the `switchProfile` event from every plugin except its own starter pack. The plugin instead starts OpenDeck's program again with `--process-message` and that event. The new copy hands the message to the running OpenDeck and closes. Tried on Windows 10 with OpenDeck 2.14.3: 20 of 20 switches worked, usually in about 55 ms (554 ms for the very first).
+- **Finding OpenDeck's program:** it is the program that started the plugin. If its file name doesn't contain "opendeck", the plugin doesn't run it.
+- **Names must exist:** switching to an unknown name makes a new, empty profile, so the plugin checks the name first.
+- **Which profiles exist:** one file per profile in `profiles/<device ID>/` in OpenDeck's settings folder, with one level of subfolders. The plugin only reads them.
+- **The current profile:** `selected_profile` in `profiles/<device ID>.json`. OpenDeck writes it at the end of a switch. The plugin checks it once a second for devices that have groups. This works for every device, including ones without a button of this plugin.
+- **The profile name in button IDs:** the ID (`context`) that OpenDeck gives a button is `<device>.<profile>.<controller>.<position>.<index>`. The plugin doesn't rely on this, because it isn't documented and could change.
+- **Dots in profile names:** OpenDeck splits that ID at the dots, so in a profile called "v1.5" it can't read the ID back. Settings, titles and pictures sent for buttons in that profile are then ignored.
+- **Settings panels:** OpenDeck loads the panels of all buttons in a profile at once, and doesn't tell them when another panel changes the global settings. The plugin passes the change on, so that a panel never saves an old copy of the groups.
+
 ## One-time setup (Windows)
 
 1. **Install Rust.** Download `rustup-init.exe` (64-bit) from <https://rustup.rs> and run it.

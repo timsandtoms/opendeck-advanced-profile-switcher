@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile Step</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <p class="note-box" id="waiting" hidden>Waiting for the plugin to answer. If this stays here, restart OpenDeck.</p>
+
+  <section class="block">
+    <label for="direction">Go to</label>
+    <select id="direction">
+      <option value="next">Next profile</option>
+      <option value="previous">Previous profile</option>
+    </select>
+  </section>
+
+  <section class="block">
+    <label for="device">Device to switch</label>
+    <select id="device"></select>
+  </section>
+
+  <section class="block">
+    <label for="group">Group</label>
+    <select id="group"></select>
+    <p class="hint" id="group-hint"></p>
+  </section>
+
+  <section id="groups"></section>
+</main>
+<script src="groups.js"></script>
+<script src="step.js"></script>
+</body>
+</html>

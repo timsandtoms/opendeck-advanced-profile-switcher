@@ -4,7 +4,7 @@
   "Name": "Advanced Profile Switcher",
   "Version": "0.1.0",
   "Author": "timsandtoms",
-  "Description": "TODO: one sentence about what the plugin does.",
+  "Description": "Put profiles in groups and step through them, on this device or another one.",
   "Category": "Advanced Profile Switcher",
   "CategoryIcon": "imgs/category",
   "Icon": "imgs/plugin",
@@ -28,16 +28,16 @@
   ],
   "Actions": [
     {
-      "Name": "Example",
-      "UUID": "com.github.timsandtoms.opendeck-advanced-profile-switcher.example",
+      "Name": "Profile Step",
+      "UUID": "com.github.timsandtoms.opendeck-advanced-profile-switcher.step",
       "Icon": "imgs/action",
-      "Tooltip": "Show some text on the key.",
-      "PropertyInspectorPath": "ui/example.html",
+      "Tooltip": "Go to the next or previous profile in a group.",
+      "PropertyInspectorPath": "ui/step.html",
       "Controllers": ["Keypad"],
       "SupportedInMultiActions": true,
       "States": [
         {
-          "Image": "imgs/key",
+          "Image": "imgs/next-key",
           "ShowTitle": true
         }
       ]
