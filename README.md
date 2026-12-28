@@ -2,7 +2,7 @@
 
 Put your OpenDeck profiles in groups, and go through a group with "next" and "previous" buttons. A button can switch the device it's on, or any other device.
 
-This plugin is still being built, and nothing has been released yet. The [to-do list](TODO.md) shows what is planned.
+This plugin is still being built. The [to-do list](TODO.md) shows what is planned.
 
 ## Features
 
@@ -18,6 +18,8 @@ This plugin is still being built, and nothing has been released yet. The [to-do 
 ## Install
 
 Download `com.github.timsandtoms.opendeck-advanced-profile-switcher.sdPlugin.zip` from the [latest release](https://github.com/timsandtoms/opendeck-advanced-profile-switcher/releases/latest) and install it from OpenDeck's Plugins tab (**Install from file**).
+
+See the [changelog](https://github.com/timsandtoms/opendeck-advanced-profile-switcher/blob/main/CHANGELOG.md) for what's new in each version.
 
 ## Getting started
 
@@ -40,3 +42,5 @@ Full details on every control are in the [plugin guide](https://github.com/timsa
 ## License
 
 [MIT](https://github.com/timsandtoms/opendeck-advanced-profile-switcher/blob/main/LICENSE)
+
+The licenses of the open-source libraries in the program are in [THIRD-PARTY-LICENSES.md](https://github.com/timsandtoms/opendeck-advanced-profile-switcher/blob/main/com.github.timsandtoms.opendeck-advanced-profile-switcher.sdPlugin/THIRD-PARTY-LICENSES.md).
